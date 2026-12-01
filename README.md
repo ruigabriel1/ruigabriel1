@@ -29,19 +29,24 @@ medindo com honestidade o que funcionou e o que não funcionou.
 
 ### Projeto em destaque
 
-#### 🦟 [Clima × Arboviroses](https://github.com/ruigabriel1/Projeto_Clima_X_Dengue): do dado público ao alerta de risco
+#### 🦟 [Prodigia](https://github.com/ruigabriel1/Projeto_Clima_X_Dengue): alerta de risco de dengue e chikungunya no Sul do Brasil
 
 > O calor aumenta a dengue no Sul do Brasil. Mas isso ajuda a prever o próximo surto?
+
+Previsão de risco de 1 a 3 meses para os **1.190 municípios** de PR, SC e RS (31 milhões de pessoas), aberta e
+gratuita. **[▶ Abrir o Prodigia](https://ruigabriel1.github.io/Projeto_Clima_X_Dengue/)**
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
 **Engenharia de dados**
-- Ingestão de **4 APIs públicas** (InfoDengue, Open-Meteo, NOAA, IBGE) para **1.190 municípios**, 2015–2026
+- Ingestão de **5 fontes públicas** (InfoDengue, Open-Meteo, NOAA, IBGE e microdados do SINAN):
+  ~488 mil registros município × mês, de 2009 a 2026, sem custo de dados
 - Carga **incremental e idempotente** em SQLite: upsert, índice único, retomada após falha
 - Validação de qualidade: duplicatas, faixas físicas, cobertura e conferência contra a fonte
-- **62 testes automatizados**, incluindo testes contra vazamento de dados futuros
+- **110 testes automatizados** no GitHub Actions, incluindo testes contra vazamento de dados futuros
+- Docker, modelos publicados em Release com **SHA-256** e monitoramento mensal de previsto × real
 
 </td>
 <td width="50%" valign="top">
@@ -49,15 +54,17 @@ medindo com honestidade o que funcionou e o que não funcionou.
 **IA e análise**
 - XGBoost Poisson com variáveis sem vazamento e alerta de risco **calibrado**, servido por **FastAPI**
 - Efeito do clima por **DLNM**: um mês quente eleva o risco de dengue em **46%** nos 3 meses seguintes
-- O alerta **supera o alerta oficial do InfoDengue** em todas as combinações testadas
-- **Protocolo pré-registrado** e testes de uso único: quando o modelo perdeu em 2025, o resultado foi
-  publicado e virou a próxima versão
+- Até **46% menos erro** que repetir o último mês, prevendo 3 meses à frente (validação 2018–2024)
+- O alerta **supera o alerta oficial do InfoDengue** em todas as combinações testadas, inclusive no teste
+  único de 2026
+- **Protocolo pré-registrado** e testes de uso único: onde o modelo perdeu (2025 e a persistência em 2026),
+  o resultado foi publicado e virou a próxima versão
 
 </td>
 </tr>
 </table>
 
-`Python` · `pandas` · `SQL` · `SQLite` · `XGBoost` · `pyfixest` · `FastAPI` · `pytest`
+`Python` · `pandas` · `SQL` · `SQLite` · `XGBoost` · `pyfixest` · `FastAPI` · `Docker` · `pytest` · `GitHub Actions`
 
 Melhor trabalho da Região Sul no **IV Symposium One Health / Saúde Única** (2026). Pesquisa de mestrado de
 Fernando R. D. J. de Oliveira; meu papel: engenharia de dados, modelagem e API.
