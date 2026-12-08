@@ -44,6 +44,7 @@ gratuita. **[▶ Abrir o Prodigia](https://ruigabriel1.github.io/Projeto_Clima_X
 - Ingestão de **5 fontes públicas** (InfoDengue, Open-Meteo, NOAA, IBGE e microdados do SINAN):
   ~488 mil registros município × mês, de 2009 a 2026, sem custo de dados
 - Carga **incremental e idempotente** em SQLite: upsert, índice único, retomada após falha
+- Coleta **agendada**: rotina mensal (dados + previsões) e cópia semanal das revisões do InfoDengue
 - Validação de qualidade: duplicatas, faixas físicas, cobertura e conferência contra a fonte
 - **110 testes automatizados** no GitHub Actions, incluindo testes contra vazamento de dados futuros
 - Docker, modelos publicados em Release com **SHA-256** e monitoramento mensal de previsto × real
@@ -59,6 +60,8 @@ gratuita. **[▶ Abrir o Prodigia](https://ruigabriel1.github.io/Projeto_Clima_X
   único de 2026
 - **Protocolo pré-registrado** e testes de uso único: onde o modelo perdeu (2025 e a persistência em 2026),
   o resultado foi publicado e virou a próxima versão
+- Novas versões testadas **em modo sombra** contra a de produção: na v7, o Rt (taxa de reprodução) reduziu o
+  erro da dengue em até **24%**; histórico mais longo e modelo por estado foram rejeitados pela regra fixada antes
 
 </td>
 </tr>
